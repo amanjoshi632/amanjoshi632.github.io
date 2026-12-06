@@ -1,6 +1,6 @@
 {
   "sectionTitle": "Core Skills",
-  "sectionSubtitle": "Technical expertise across accounting, audit, tax, and financial technology.",
+  "sectionSubtitle": "Technical expertise across audit, assurance, accounting, and financial technology.",
   "accounting": {
     "title": "Accounting & Financial Reporting",
     "items": [
@@ -13,10 +13,11 @@
   "audit": {
     "title": "Audit & Assurance",
     "items": [
-      "Vouching & Verification",
+      "Financial Statement Audit Procedures",
       "Substantive Testing",
-      "Audit Schedules",
-      "Working Papers & Documentation"
+      "Internal Control Walkthroughs & Testing",
+      "Working Papers & Documentation",
+      "Third-Party Confirmations"
     ]
   },
   "tax": {
@@ -32,9 +33,10 @@
     "title": "Tools & Technology",
     "items": [
       "Tally ERP",
-      "Microsoft Excel (Pivot, VLOOKUP)",
+      "Microsoft Excel (Pivot, VLOOKUP, Data Analysis)",
       "MS Office Suite",
-      "Financial Modeling"
+      "Xero Accounting Software",
+      "Audit Workflow Management Tools"
     ]
   }
 }
