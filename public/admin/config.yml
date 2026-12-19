@@ -1,10 +1,7 @@
 # Decap CMS Configuration for Aman Joshi Portfolio
 #
-# LOCAL DEVELOPMENT: Set local_backend: true
-# PRODUCTION: Set local_backend: false (or remove the line)
-
-# Toggle this for local vs production
-local_backend: false
+# local_backend only takes effect on localhost/127.0.0.1, so it is safe to leave on.
+local_backend: true
 
 backend:
   name: github
@@ -12,9 +9,10 @@ backend:
   branch: main
   base_url: https://portfolio.amanjoshi.deno.net  # Your production URL (for OAuth)
   auth_endpoint: /api/auth  # Fresh OAuth route
+  auth_scope: public_repo
 
-# Media files stored in static/uploads
-media_folder: static/uploads
+# Media files stored in public/uploads (served at /uploads)
+media_folder: public/uploads
 public_folder: /uploads
 
 # Content collections
@@ -124,7 +122,7 @@ collections:
                 widget: list
                 field: { name: achievement, label: Achievement, widget: string }
               - { name: companyLogo, label: Company Logo, widget: image, required: false, hint: "Optional company logo" }
-              - { name: experienceLetter, label: Experience Letter, widget: file, required: false, hint: "PDF experience/offer letter" }
+              - { name: experienceLetter, label: Experience Letter, widget: file, required: false, hint: "Experience letter only. Do not upload offer letters: salary details become public." }
 
   # Projects - List of entries
   - name: projects

@@ -63,3 +63,17 @@ test("404.html is built from the template", () => {
   assert.ok(notFound.includes('class="header"'));
   assert.ok(notFound.includes('href="/"'));
 });
+
+test("Decap admin is copied with the pinned script and safe config", () => {
+  const adminHtml = readFileSync(join(outDir, "admin", "index.html"), "utf8");
+  assert.ok(adminHtml.includes("https://unpkg.com/decap-cms@3.16.3/dist/decap-cms.js"));
+  const config = readFileSync(join(outDir, "admin", "config.yml"), "utf8");
+  assert.match(config, /^local_backend: true$/m);
+  assert.match(config, /^\s+auth_scope: public_repo$/m);
+  assert.match(config, /^media_folder: public\/uploads$/m);
+  assert.ok(
+    config.includes(
+      "Experience letter only. Do not upload offer letters: salary details become public.",
+    ),
+  );
+});
