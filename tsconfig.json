@@ -13,6 +13,5 @@
     "skipLibCheck": true,
     "types": ["node"]
   },
-  "include": ["api", "lib", "src", "test", "vite.config.ts"],
-  "exclude": ["lib"]
+  "include": ["api", "lib", "src", "test", "vite.config.ts"]
 }
