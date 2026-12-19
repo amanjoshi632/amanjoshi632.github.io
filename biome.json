@@ -12,7 +12,8 @@
       "!islands",
       "!components",
       "!static",
-      "!index.html"
+      "!index.html",
+      "!404.html"
     ]
   },
   "formatter": { "enabled": true, "indentStyle": "space", "indentWidth": 2, "lineWidth": 100 },

@@ -55,3 +55,11 @@ test("all seven section anchors are present", () => {
     assert.ok(index.includes(`id="${id}"`), `missing #${id}`);
   }
 });
+
+test("404.html is built from the template", () => {
+  const notFound = readFileSync(join(outDir, "404.html"), "utf8");
+  assert.ok(!notFound.includes("<%"));
+  assert.ok(notFound.includes("Page Not Found"));
+  assert.ok(notFound.includes('class="header"'));
+  assert.ok(notFound.includes('href="/"'));
+});

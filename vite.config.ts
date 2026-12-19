@@ -5,7 +5,7 @@ export default defineConfig({
   plugins: [etaPages()],
   build: {
     rolldownOptions: {
-      input: { main: "index.html" },
+      input: { main: "index.html", notFound: "404.html" },
     },
   },
 });
