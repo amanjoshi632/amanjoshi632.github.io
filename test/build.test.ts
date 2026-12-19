@@ -41,3 +41,17 @@ test("public files are copied", () => {
   assert.ok(existsSync(join(outDir, "favicon.svg")));
   assert.ok(existsSync(join(outDir, "uploads", "profile.jpg")));
 });
+
+test("all seven section anchors are present", () => {
+  for (const id of [
+    "about",
+    "skills",
+    "experience",
+    "projects",
+    "certifications",
+    "education",
+    "contact",
+  ]) {
+    assert.ok(index.includes(`id="${id}"`), `missing #${id}`);
+  }
+});

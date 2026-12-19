@@ -1,0 +1,22 @@
+<section id="about" class="section">
+  <div class="container">
+    <%~ include("section-header", { title: it.content.about.sectionTitle, subtitle: it.content.about.sectionSubtitle }) %>
+    <div class="grid grid-2 gap-8">
+      <div>
+        <p class="text-lg mb-6"><%= it.content.about.intro %></p>
+        <p class="text-secondary mb-6"><%= it.content.about.careerGoal %></p>
+        <div class="flex items-center gap-2">
+          <span class="badge badge-success"><%= it.content.about.cpaStatus %></span>
+        </div>
+      </div>
+      <div>
+        <h3 class="font-semibold text-lg mb-4 text-primary">Key Highlights</h3>
+        <ul class="list-disc">
+          <% it.content.about.highlights.forEach((highlight) => { %>
+          <li><%= highlight %></li>
+          <% }) %>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
