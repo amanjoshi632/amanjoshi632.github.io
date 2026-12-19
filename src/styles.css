@@ -3,19 +3,19 @@
    ============================================ */
 :root {
   /* Colors - Modern Finance Minimal Theme (Light Mode) */
-  --color-primary: #1F2933;      /* Charcoal */
-  --color-secondary: #6B7280;    /* Cool Grey */
-  --color-accent: #0EA5A4;       /* Teal */
-  --color-background: #F3F4F6;   /* Cool grey - lets white surfaces read as elevated */
-  --color-surface: #FFFFFF;      /* White for cards */
-  --color-text: #1F2933;
-  --color-text-muted: #6B7280;
-  --color-border: #E5E7EB;
-  --color-footer-bg: #FFFFFF;    /* Surface-level footer, mirrors dark mode elevation */
+  --color-primary: #1f2933; /* Charcoal */
+  --color-secondary: #6b7280; /* Cool Grey */
+  --color-accent: #0ea5a4; /* Teal */
+  --color-background: #f3f4f6; /* Cool grey - lets white surfaces read as elevated */
+  --color-surface: #ffffff; /* White for cards */
+  --color-text: #1f2933;
+  --color-text-muted: #6b7280;
+  --color-border: #e5e7eb;
+  --color-footer-bg: #ffffff; /* Surface-level footer, mirrors dark mode elevation */
 
   /* Typography */
-  --font-heading: 'Inter', 'Montserrat', ui-sans-serif, system-ui, sans-serif;
-  --font-body: 'Open Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-heading: "Inter", "Montserrat", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Open Sans", ui-sans-serif, system-ui, sans-serif;
 
   /* Spacing */
   --section-padding: 4rem;
@@ -29,29 +29,29 @@
 
 /* Dark Mode Colors */
 [data-theme="dark"] {
-  --color-primary: #F9FAFB;      /* Light text */
-  --color-secondary: #D1D5DB;    /* Light grey */
-  --color-accent: #14B8A6;       /* Brighter Teal */
-  --color-background: #111827;   /* Dark background */
-  --color-surface: #1F2937;      /* Dark cards */
-  --color-text: #F9FAFB;
-  --color-text-muted: #9CA3AF;
+  --color-primary: #f9fafb; /* Light text */
+  --color-secondary: #d1d5db; /* Light grey */
+  --color-accent: #14b8a6; /* Brighter Teal */
+  --color-background: #111827; /* Dark background */
+  --color-surface: #1f2937; /* Dark cards */
+  --color-text: #f9fafb;
+  --color-text-muted: #9ca3af;
   --color-border: #374151;
-  --color-footer-bg: #1F2937;    /* Same as surface - lighter than page bg */
+  --color-footer-bg: #1f2937; /* Same as surface - lighter than page bg */
 }
 
 /* System preference: auto dark mode when no data-theme is set */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --color-primary: #F9FAFB;
-    --color-secondary: #D1D5DB;
-    --color-accent: #14B8A6;
+    --color-primary: #f9fafb;
+    --color-secondary: #d1d5db;
+    --color-accent: #14b8a6;
     --color-background: #111827;
-    --color-surface: #1F2937;
-    --color-text: #F9FAFB;
-    --color-text-muted: #9CA3AF;
+    --color-surface: #1f2937;
+    --color-text: #f9fafb;
+    --color-text-muted: #9ca3af;
     --color-border: #374151;
-    --color-footer-bg: #1F2937;
+    --color-footer-bg: #1f2937;
   }
 }
 
@@ -69,12 +69,14 @@
 button {
   color: inherit;
 }
-button, [role="button"] {
+button,
+[role="button"] {
   cursor: pointer;
 }
 code {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
-    "Liberation Mono", "Courier New", monospace;
+  font-family:
+    ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New",
+    monospace;
   font-size: 1em;
 }
 img,
@@ -102,7 +104,12 @@ body {
   background-color: var(--color-background);
 }
 
-h1, h2, h3, h4, h5, h6 {
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
   font-family: var(--font-heading);
   font-weight: 700;
   line-height: 1.2;
@@ -140,94 +147,244 @@ section[id] {
 }
 
 /* Flexbox */
-.flex { display: flex; }
-.flex-col { flex-direction: column; }
-.flex-wrap { flex-wrap: wrap; }
-.items-center { align-items: center; }
-.items-start { align-items: flex-start; }
-.justify-center { justify-content: center; }
-.justify-between { justify-content: space-between; }
+.flex {
+  display: flex;
+}
+.flex-col {
+  flex-direction: column;
+}
+.flex-wrap {
+  flex-wrap: wrap;
+}
+.items-center {
+  align-items: center;
+}
+.items-start {
+  align-items: flex-start;
+}
+.justify-center {
+  justify-content: center;
+}
+.justify-between {
+  justify-content: space-between;
+}
 
 /* Gap */
-.gap-2 { gap: 0.5rem; }
-.gap-3 { gap: 0.75rem; }
-.gap-4 { gap: 1rem; }
-.gap-6 { gap: 1.5rem; }
-.gap-8 { gap: 2rem; }
+.gap-2 {
+  gap: 0.5rem;
+}
+.gap-3 {
+  gap: 0.75rem;
+}
+.gap-4 {
+  gap: 1rem;
+}
+.gap-6 {
+  gap: 1.5rem;
+}
+.gap-8 {
+  gap: 2rem;
+}
 
 /* Grid - Mobile First (1 column default) */
-.grid { display: grid; gap: 1.5rem; }
-.grid-2 { grid-template-columns: 1fr; }
-.grid-3 { grid-template-columns: 1fr; }
-.grid-4 { grid-template-columns: 1fr; }
+.grid {
+  display: grid;
+  gap: 1.5rem;
+}
+.grid-2 {
+  grid-template-columns: 1fr;
+}
+.grid-3 {
+  grid-template-columns: 1fr;
+}
+.grid-4 {
+  grid-template-columns: 1fr;
+}
 
 /* ============================================
    Spacing Utilities
    ============================================ */
-.mx-auto { margin-left: auto; margin-right: auto; }
-.my-2 { margin-top: 0.5rem; margin-bottom: 0.5rem; }
-.my-4 { margin-top: 1rem; margin-bottom: 1rem; }
-.my-6 { margin-top: 1.5rem; margin-bottom: 1.5rem; }
-.my-8 { margin-top: 2rem; margin-bottom: 2rem; }
-.mb-2 { margin-bottom: 0.5rem; }
-.mb-4 { margin-bottom: 1rem; }
-.mb-6 { margin-bottom: 1.5rem; }
-.mb-8 { margin-bottom: 2rem; }
-.mt-4 { margin-top: 1rem; }
-.mt-8 { margin-top: 2rem; }
+.mx-auto {
+  margin-left: auto;
+  margin-right: auto;
+}
+.my-2 {
+  margin-top: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+.my-4 {
+  margin-top: 1rem;
+  margin-bottom: 1rem;
+}
+.my-6 {
+  margin-top: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+.my-8 {
+  margin-top: 2rem;
+  margin-bottom: 2rem;
+}
+.mb-2 {
+  margin-bottom: 0.5rem;
+}
+.mb-4 {
+  margin-bottom: 1rem;
+}
+.mb-6 {
+  margin-bottom: 1.5rem;
+}
+.mb-8 {
+  margin-bottom: 2rem;
+}
+.mt-4 {
+  margin-top: 1rem;
+}
+.mt-8 {
+  margin-top: 2rem;
+}
 
-.px-4 { padding-left: 1rem; padding-right: 1rem; }
-.px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
-.py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
-.py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
-.py-4 { padding-top: 1rem; padding-bottom: 1rem; }
-.py-8 { padding-top: 2rem; padding-bottom: 2rem; }
-.p-4 { padding: 1rem; }
-.p-6 { padding: 1.5rem; }
+.px-4 {
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+.px-6 {
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}
+.py-2 {
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+}
+.py-3 {
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+}
+.py-4 {
+  padding-top: 1rem;
+  padding-bottom: 1rem;
+}
+.py-8 {
+  padding-top: 2rem;
+  padding-bottom: 2rem;
+}
+.p-4 {
+  padding: 1rem;
+}
+.p-6 {
+  padding: 1.5rem;
+}
 
 /* ============================================
    Typography Utilities
    ============================================ */
-.text-center { text-align: center; }
-.text-left { text-align: left; }
-.font-heading { font-family: var(--font-heading); }
-.font-body { font-family: var(--font-body); }
-.font-medium { font-weight: 500; }
-.font-semibold { font-weight: 600; }
-.font-bold { font-weight: 700; }
+.text-center {
+  text-align: center;
+}
+.text-left {
+  text-align: left;
+}
+.font-heading {
+  font-family: var(--font-heading);
+}
+.font-body {
+  font-family: var(--font-body);
+}
+.font-medium {
+  font-weight: 500;
+}
+.font-semibold {
+  font-weight: 600;
+}
+.font-bold {
+  font-weight: 700;
+}
 
-.text-sm { font-size: 0.875rem; line-height: 1.5; }
-.text-base { font-size: 1rem; line-height: 1.6; }
-.text-lg { font-size: 1.125rem; line-height: 1.6; }
-.text-xl { font-size: 1.25rem; line-height: 1.4; }
-.text-2xl { font-size: 1.5rem; line-height: 1.3; }
-.text-3xl { font-size: 1.875rem; line-height: 1.2; }
-.text-4xl { font-size: 2.25rem; line-height: 1.1; }
-.text-5xl { font-size: 3rem; line-height: 1.1; }
+.text-sm {
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+.text-base {
+  font-size: 1rem;
+  line-height: 1.6;
+}
+.text-lg {
+  font-size: 1.125rem;
+  line-height: 1.6;
+}
+.text-xl {
+  font-size: 1.25rem;
+  line-height: 1.4;
+}
+.text-2xl {
+  font-size: 1.5rem;
+  line-height: 1.3;
+}
+.text-3xl {
+  font-size: 1.875rem;
+  line-height: 1.2;
+}
+.text-4xl {
+  font-size: 2.25rem;
+  line-height: 1.1;
+}
+.text-5xl {
+  font-size: 3rem;
+  line-height: 1.1;
+}
 
-.text-primary { color: var(--color-primary); }
-.text-secondary { color: var(--color-secondary); }
-.text-accent { color: var(--color-accent); }
-.text-muted { color: var(--color-text-muted); }
-.text-white { color: #FFFFFF; }
+.text-primary {
+  color: var(--color-primary);
+}
+.text-secondary {
+  color: var(--color-secondary);
+}
+.text-accent {
+  color: var(--color-accent);
+}
+.text-muted {
+  color: var(--color-text-muted);
+}
+.text-white {
+  color: #ffffff;
+}
 
 /* ============================================
    Background Utilities
    ============================================ */
-.bg-white { background-color: #FFFFFF; }
-.bg-surface { background-color: var(--color-surface); }
-.bg-primary { background-color: var(--color-primary); }
-.bg-accent { background-color: var(--color-accent); }
+.bg-white {
+  background-color: #ffffff;
+}
+.bg-surface {
+  background-color: var(--color-surface);
+}
+.bg-primary {
+  background-color: var(--color-primary);
+}
+.bg-accent {
+  background-color: var(--color-accent);
+}
 
 /* ============================================
    Border Utilities
    ============================================ */
-.border { border: 1px solid var(--color-border); }
-.border-b { border-bottom: 1px solid var(--color-border); }
-.border-t { border-top: 1px solid var(--color-border); }
-.rounded { border-radius: 0.375rem; }
-.rounded-lg { border-radius: 0.5rem; }
-.rounded-full { border-radius: 9999px; }
+.border {
+  border: 1px solid var(--color-border);
+}
+.border-b {
+  border-bottom: 1px solid var(--color-border);
+}
+.border-t {
+  border-top: 1px solid var(--color-border);
+}
+.rounded {
+  border-radius: 0.375rem;
+}
+.rounded-lg {
+  border-radius: 0.5rem;
+}
+.rounded-full {
+  border-radius: 9999px;
+}
 
 /* ============================================
    Component: Header (Sticky Navigation)
@@ -250,7 +407,9 @@ section[id] {
   font-weight: 500;
   padding: 0.5rem 0.75rem;
   border-radius: 0.375rem;
-  transition: color var(--transition-fast), background-color var(--transition-fast);
+  transition:
+    color var(--transition-fast),
+    background-color var(--transition-fast);
 }
 
 .nav-link:hover {
@@ -288,7 +447,7 @@ section[id] {
 
 .btn-secondary {
   background-color: var(--color-accent);
-  color: #FFFFFF;
+  color: #ffffff;
   border-color: var(--color-accent);
 }
 
@@ -371,7 +530,7 @@ section[id] {
 }
 
 .timeline::before {
-  content: '';
+  content: "";
   position: absolute;
   left: 0;
   top: 0.5rem;
@@ -564,7 +723,9 @@ section[id] {
   /* Same as .footer background -> invisible unless you know it's there */
   color: var(--color-footer-bg);
   filter: blur(1px);
-  transition: color 0.2s ease, filter 0.2s ease;
+  transition:
+    color 0.2s ease,
+    filter 0.2s ease;
   cursor: default;
   user-select: none;
 }
@@ -600,9 +761,15 @@ section[id] {
 /* ============================================
    Utility: Max Width
    ============================================ */
-.max-w-2xl { max-width: 42rem; }
-.max-w-3xl { max-width: 48rem; }
-.max-w-4xl { max-width: 56rem; }
+.max-w-2xl {
+  max-width: 42rem;
+}
+.max-w-3xl {
+  max-width: 48rem;
+}
+.max-w-4xl {
+  max-width: 56rem;
+}
 
 /* ============================================
    Responsive: Tablet (640px and up)
@@ -700,7 +867,9 @@ section[id] {
   border-radius: 0.5rem;
   cursor: pointer;
   color: var(--color-secondary);
-  transition: background-color var(--transition-fast), color var(--transition-fast);
+  transition:
+    background-color var(--transition-fast),
+    color var(--transition-fast);
 }
 
 .theme-toggle:hover {
@@ -711,6 +880,15 @@ section[id] {
 .theme-toggle svg {
   width: 20px;
   height: 20px;
+}
+
+/* Wrapper spans keep icons toggleable: the hidden attribute is unreliable on <svg> */
+.icon-slot {
+  display: flex;
+}
+
+.icon-slot[hidden] {
+  display: none;
 }
 
 /* ============================================
