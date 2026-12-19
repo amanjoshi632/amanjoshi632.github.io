@@ -3,8 +3,9 @@
 .env.local
 .env.*.local
 
-# Fresh build directory
-_fresh/
+# Build output
+dist/
+.vercel/
 
 # Node modules (if any)
 node_modules/
