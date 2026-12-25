@@ -67,6 +67,8 @@ test("404.html is built from the template", () => {
 test("Decap admin is copied with the pinned script and safe config", () => {
   const adminHtml = readFileSync(join(outDir, "admin", "index.html"), "utf8");
   assert.ok(adminHtml.includes("https://unpkg.com/decap-cms@3.16.3/dist/decap-cms.js"));
+  assert.ok(adminHtml.includes('rel="cms-config-url"'));
+  assert.ok(adminHtml.includes('href="/admin/config.yml"'));
   const config = readFileSync(join(outDir, "admin", "config.yml"), "utf8");
   assert.match(config, /^local_backend: true$/m);
   assert.match(config, /^\s+auth_scope: public_repo$/m);
