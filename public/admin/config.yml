@@ -7,8 +7,8 @@ backend:
   name: github
   repo: amanjoshi632/amanjoshi632.github.io  # Your GitHub repo
   branch: main
-  base_url: https://portfolio.amanjoshi.deno.net  # Your production URL (for OAuth)
-  auth_endpoint: /api/auth  # Fresh OAuth route
+  base_url: https://amanjoshi632.vercel.app  # Your production URL (for OAuth)
+  auth_endpoint: /api/auth  # OAuth start function
   auth_scope: public_repo
 
 # Media files stored in public/uploads (served at /uploads)
