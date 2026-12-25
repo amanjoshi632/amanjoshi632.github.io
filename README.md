@@ -21,9 +21,9 @@ A modern, single-page portfolio website for Aman Joshi, a CPA/Audit professional
 | --------------------- | ----------------------------------------------------------------- |
 | Vite 8                | Dev server and static production build                            |
 | Eta 4                 | Server-side template rendering at build time                      |
-| Node 24               | Runtime for the build and the two OAuth functions                 |
+| Node 26               | Runtime for the build and the two OAuth functions                 |
 | TypeScript            | Type-safe development with strict compiler options                |
-| Decap CMS 3.16.3      | Git-based headless CMS for content management                     |
+| Decap CMS 3.20.0      | Git-based headless CMS for content management                     |
 | Google Fonts          | Inter (headings) and Open Sans (body) for professional typography |
 | CSS Custom Properties | Theme system with dark/light mode support                         |
 
@@ -31,7 +31,7 @@ A modern, single-page portfolio website for Aman Joshi, a CPA/Audit professional
 
 ### Prerequisites
 
-- Node 24 and npm
+- Node 26 and npm
 - Git for version control
 
 ### Installation
