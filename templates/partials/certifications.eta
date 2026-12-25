@@ -1,0 +1,42 @@
+<section id="certifications" class="section">
+  <div class="container">
+    <%~ include("section-header", { title: it.content.certifications.sectionTitle, subtitle: it.content.certifications.sectionSubtitle }) %>
+    <div class="grid grid-2 gap-8">
+      <div>
+        <h3 class="font-semibold text-lg mb-4 text-primary">In Progress</h3>
+        <div class="flex flex-col gap-4">
+          <% it.content.certifications.ongoing.forEach((cert) => { %>
+          <div class="card">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <h4 class="font-semibold text-primary"><%= cert.name %></h4>
+                <p class="text-sm text-muted"><%= cert.issuer %></p>
+              </div>
+              <span class="badge badge-success"><%= cert.status %></span>
+            </div>
+            <% if (cert.expected) { %>
+            <p class="text-sm text-secondary mt-2">Expected: <%= cert.expected %></p>
+            <% } %>
+          </div>
+          <% }) %>
+        </div>
+      </div>
+      <div>
+        <h3 class="font-semibold text-lg mb-4 text-primary">Completed</h3>
+        <div class="flex flex-col gap-3">
+          <% it.content.certifications.completed.forEach((cert) => { %>
+          <div class="card p-4">
+            <div class="flex items-center justify-between">
+              <div>
+                <h4 class="font-medium text-primary"><%= cert.name %></h4>
+                <p class="text-sm text-muted"><%= cert.issuer %></p>
+              </div>
+              <span class="badge"><%= cert.year %></span>
+            </div>
+          </div>
+          <% }) %>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

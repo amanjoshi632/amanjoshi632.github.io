@@ -1,0 +1,6 @@
+<% if (it.title || it.subtitle) { %>
+<div class="section-header">
+  <% if (it.title) { %><h2 class="section-title"><%= it.title %></h2><% } %>
+  <% if (it.subtitle) { %><p class="section-subtitle"><%= it.subtitle %></p><% } %>
+</div>
+<% } %>

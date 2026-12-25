@@ -1,0 +1,230 @@
+# Decap CMS Configuration for Aman Joshi Portfolio
+#
+# local_backend only takes effect on localhost/127.0.0.1, so it is safe to leave on.
+local_backend: true
+
+backend:
+  name: github
+  repo: amanjoshi632/amanjoshi632.github.io  # Your GitHub repo
+  branch: main
+  base_url: https://amanjoshi632.vercel.app  # Your production URL (for OAuth)
+  auth_endpoint: /api/auth  # OAuth start function
+  auth_scope: public_repo
+
+# Media files stored in public/uploads (served at /uploads)
+media_folder: public/uploads
+public_folder: /uploads
+
+# Content collections
+collections:
+  # Site Info - Single file
+  - name: site
+    label: Site Info
+    files:
+      - name: site
+        label: Site Information
+        file: content/site.json
+        fields:
+          - { name: name, label: Name, widget: string }
+          - { name: title, label: Title/Tagline, widget: string }
+          - { name: description, label: Description, widget: text }
+          - { name: url, label: Site URL, widget: string }
+          - { name: profilePhoto, label: Profile Photo, widget: image, required: false, hint: "Professional headshot for hero section" }
+          - { name: resume, label: Resume PDF, widget: file, required: false, hint: "PDF resume for download" }
+
+  # About Section - Single file
+  - name: about
+    label: About
+    files:
+      - name: about
+        label: About Section
+        file: content/about.json
+        fields:
+          - { name: sectionTitle, label: Section Title, widget: string, default: "About Me" }
+          - { name: sectionSubtitle, label: Section Subtitle, widget: text, required: false }
+          - { name: intro, label: Introduction, widget: text }
+          - { name: careerGoal, label: Career Goal, widget: text }
+          - name: highlights
+            label: Key Highlights
+            widget: list
+            field: { name: highlight, label: Highlight, widget: string }
+          - { name: cpaStatus, label: CPA Status, widget: string }
+
+  # Skills Section - Single file
+  - name: skills
+    label: Skills
+    files:
+      - name: skills
+        label: Skills Categories
+        file: content/skills.json
+        fields:
+          - { name: sectionTitle, label: Section Title, widget: string, default: "Core Skills" }
+          - { name: sectionSubtitle, label: Section Subtitle, widget: text, required: false }
+          - name: accounting
+            label: Accounting & Financial Reporting
+            widget: object
+            fields:
+              - { name: title, label: Category Title, widget: string }
+              - name: items
+                label: Skills
+                widget: list
+                field: { name: skill, label: Skill, widget: string }
+          - name: audit
+            label: Audit & Assurance
+            widget: object
+            fields:
+              - { name: title, label: Category Title, widget: string }
+              - name: items
+                label: Skills
+                widget: list
+                field: { name: skill, label: Skill, widget: string }
+          - name: tax
+            label: Tax & Compliance
+            widget: object
+            fields:
+              - { name: title, label: Category Title, widget: string }
+              - name: items
+                label: Skills
+                widget: list
+                field: { name: skill, label: Skill, widget: string }
+          - name: tools
+            label: Tools & Technology
+            widget: object
+            fields:
+              - { name: title, label: Category Title, widget: string }
+              - name: items
+                label: Skills
+                widget: list
+                field: { name: skill, label: Skill, widget: string }
+
+  # Experience - List of entries
+  - name: experience
+    label: Experience
+    files:
+      - name: experience
+        label: Work Experience
+        file: content/experience.json
+        fields:
+          - { name: sectionTitle, label: Section Title, widget: string, default: "Professional Experience" }
+          - { name: sectionSubtitle, label: Section Subtitle, widget: text, required: false }
+          - name: entries
+            label: Experience Entries
+            widget: list
+            fields:
+              - { name: title, label: Job Title, widget: string }
+              - { name: company, label: Company, widget: string }
+              - { name: type, label: Employment Type, widget: string, hint: "e.g., Full-Time, Part-Time" }
+              - { name: period, label: Period, widget: string, hint: "e.g., Mar 2024 – Nov 2024" }
+              - { name: current, label: Current Role?, widget: boolean, default: false }
+              - { name: description, label: Description, widget: text }
+              - name: achievements
+                label: Key Achievements
+                widget: list
+                field: { name: achievement, label: Achievement, widget: string }
+              - { name: companyLogo, label: Company Logo, widget: image, required: false, hint: "Optional company logo" }
+              - { name: experienceLetter, label: Experience Letter, widget: file, required: false, hint: "Experience letter only. Do not upload offer letters: salary details become public." }
+
+  # Projects - List of entries
+  - name: projects
+    label: Projects
+    files:
+      - name: projects
+        label: Projects List
+        file: content/projects.json
+        fields:
+          - { name: sectionTitle, label: Section Title, widget: string, default: "Academic & Practical Projects" }
+          - { name: sectionSubtitle, label: Section Subtitle, widget: text, required: false }
+          - name: entries
+            label: Project Entries
+            widget: list
+            fields:
+              - { name: title, label: Project Title, widget: string }
+              - { name: type, label: Project Type, widget: string, hint: "e.g., Academic Project, Personal Project" }
+              - { name: description, label: Description, widget: text }
+              - name: highlights
+                label: Key Highlights
+                widget: list
+                field: { name: highlight, label: Highlight, widget: string }
+              - name: skills
+                label: Skills Applied
+                widget: list
+                field: { name: skill, label: Skill, widget: string }
+              - { name: image, label: Project Image, widget: image, required: false, hint: "Screenshot or cover image" }
+              - { name: document, label: Project Document, widget: file, required: false, hint: "PDF report or documentation" }
+              - { name: link, label: Project Link, widget: string, required: false, hint: "External URL if applicable" }
+
+  # Certifications - Single file with two arrays
+  - name: certifications
+    label: Certifications
+    files:
+      - name: certifications
+        label: Professional Qualifications
+        file: content/certifications.json
+        fields:
+          - { name: sectionTitle, label: Section Title, widget: string, default: "Professional Qualifications" }
+          - { name: sectionSubtitle, label: Section Subtitle, widget: text, required: false }
+          - name: ongoing
+            label: In Progress
+            widget: list
+            fields:
+              - { name: name, label: Certification Name, widget: string }
+              - { name: issuer, label: Issuing Organization, widget: string }
+              - { name: status, label: Status, widget: string, default: "In Progress" }
+              - { name: expected, label: Expected Completion, widget: string, required: false }
+              - { name: logo, label: Issuer Logo, widget: image, required: false }
+          - name: completed
+            label: Completed
+            widget: list
+            fields:
+              - { name: name, label: Certification Name, widget: string }
+              - { name: issuer, label: Issuing Organization, widget: string }
+              - { name: year, label: Year Completed, widget: string }
+              - { name: logo, label: Issuer Logo, widget: image, required: false }
+              - { name: certificate, label: Certificate PDF, widget: file, required: false, hint: "PDF or image of certificate" }
+              - { name: credentialUrl, label: Credential URL, widget: string, required: false, hint: "Online verification link" }
+
+  # Education - List of entries
+  - name: education
+    label: Education
+    files:
+      - name: education
+        label: Education History
+        file: content/education.json
+        fields:
+          - { name: sectionTitle, label: Section Title, widget: string, default: "Education" }
+          - { name: sectionSubtitle, label: Section Subtitle, widget: text, required: false }
+          - name: entries
+            label: Education Entries
+            widget: list
+            fields:
+              - { name: degree, label: Degree, widget: string }
+              - { name: institution, label: Institution, widget: string }
+              - { name: year, label: Year, widget: string }
+              - name: highlights
+                label: Highlights
+                widget: list
+                required: false
+                field: { name: highlight, label: Highlight, widget: string }
+              - { name: logo, label: Institution Logo, widget: image, required: false }
+              - { name: transcript, label: Transcript/Certificate, widget: file, required: false, hint: "PDF degree certificate or transcript" }
+
+  # Contact - Single file
+  - name: contact
+    label: Contact
+    files:
+      - name: contact
+        label: Contact Information
+        file: content/contact.json
+        fields:
+          - { name: sectionTitle, label: Section Title, widget: string, default: "Get in Touch" }
+          - { name: sectionSubtitle, label: Section Subtitle, widget: text, required: false }
+          - { name: email, label: Email, widget: string }
+          - { name: phone, label: Phone, widget: string, required: false }
+          - { name: location, label: Location, widget: string, required: false }
+          - name: links
+            label: Social & Other Links
+            widget: list
+            fields:
+              - { name: title, label: Title, widget: string, hint: "e.g., LinkedIn, GitHub, Twitter" }
+              - { name: url, label: URL, widget: string }
+              - { name: icon, label: Icon, widget: string, required: false, hint: "Emoji or text icon (e.g., 🔗, in, gh)" }

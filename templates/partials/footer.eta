@@ -1,0 +1,33 @@
+<footer class="footer">
+  <div class="container">
+    <div class="grid grid-3 gap-8">
+      <div>
+        <h3 class="font-heading font-bold text-xl mb-2"><%= it.content.site.name %></h3>
+        <% if (it.config.footer.tagline) { %>
+        <p class="text-sm"><%= it.config.footer.tagline %></p>
+        <% } %>
+      </div>
+      <div>
+        <h4 class="font-semibold mb-3">Quick Links</h4>
+        <ul class="flex flex-col gap-2">
+          <% it.config.footer.quickLinks.forEach((link) => { %>
+          <li><a href="<%= link.href %>"><%= link.label %></a></li>
+          <% }) %>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-semibold mb-3">Connect</h4>
+        <ul class="flex flex-col gap-2">
+          <li><a href="mailto:<%= it.content.contact.email %>"><%= it.content.contact.email %></a></li>
+          <% (it.content.contact.links ?? []).forEach((link) => { %>
+          <li><a href="<%= link.url %>" target="_blank" rel="noopener noreferrer"><%= link.title %></a></li>
+          <% }) %>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom text-center">
+      <p>&copy; <span data-current-year><%= it.year %></span> <%= it.content.site.name %>. All rights reserved.</p>
+      <p class="commit-sha" title="Deployed commit"><span aria-hidden="true">⌗</span> <%= it.sha %></p>
+    </div>
+  </div>
+</footer>

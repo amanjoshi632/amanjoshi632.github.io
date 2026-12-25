@@ -1,0 +1,25 @@
+<section class="hero">
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-text">
+        <h1 class="hero-title"><%= it.content.site.name %></h1>
+        <p class="hero-subtitle"><%= it.content.site.title %></p>
+        <p class="hero-description"><%= it.content.site.description %></p>
+        <div class="flex flex-wrap gap-3">
+          <% it.heroCta.forEach((cta) => { %>
+          <a href="<%= cta.href %>" class="btn btn-<%= cta.variant %>"<% if (cta.external) { %> target="_blank" rel="noopener noreferrer"<% } %>><%= cta.label %></a>
+          <% }) %>
+        </div>
+      </div>
+      <div class="hero-photo">
+        <img
+          src="<%= it.heroPhoto %>"
+          alt="<%= it.content.site.name %> - Professional headshot"
+          class="profile-image"
+          width="280"
+          height="350"
+        />
+      </div>
+    </div>
+  </div>
+</section>

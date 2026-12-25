@@ -1,0 +1,46 @@
+<% const c = it.content.contact; %>
+<section id="contact" class="section">
+  <div class="container">
+    <%~ include("section-header", { title: c.sectionTitle, subtitle: c.sectionSubtitle }) %>
+    <div class="max-w-2xl mx-auto">
+      <div class="card p-6">
+        <div class="grid grid-2 gap-6">
+          <div class="flex items-start gap-3">
+            <div class="text-accent text-xl">✉</div>
+            <div>
+              <p class="font-medium text-primary">Email</p>
+              <a href="mailto:<%= c.email %>" class="text-secondary hover:text-accent transition-colors"><%= c.email %></a>
+            </div>
+          </div>
+          <% if (c.phone) { %>
+          <div class="flex items-start gap-3">
+            <div class="text-accent text-xl">☎</div>
+            <div>
+              <p class="font-medium text-primary">Phone</p>
+              <a href="tel:<%= c.phone %>" class="text-secondary hover:text-accent transition-colors"><%= c.phone %></a>
+            </div>
+          </div>
+          <% } %>
+          <% (c.links ?? []).forEach((link) => { %>
+          <div class="flex items-start gap-3">
+            <div class="text-accent text-xl"><%= link.icon || "🔗" %></div>
+            <div>
+              <p class="font-medium text-primary"><%= link.title %></p>
+              <a href="<%= link.url %>" target="_blank" rel="noopener noreferrer" class="text-secondary hover:text-accent transition-colors">View Profile</a>
+            </div>
+          </div>
+          <% }) %>
+          <% if (c.location) { %>
+          <div class="flex items-start gap-3">
+            <div class="text-accent text-xl">📍</div>
+            <div>
+              <p class="font-medium text-primary">Location</p>
+              <p class="text-secondary"><%= c.location %></p>
+            </div>
+          </div>
+          <% } %>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

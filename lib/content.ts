@@ -1,7 +1,11 @@
 /**
  * Content loader for CMS-managed content
- * Reads JSON files from /content/ directory with fallback defaults
+ * Reads CMS JSON from content/; missing optional fields fall back to defaults
  */
+
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 
 // Content Types
 
@@ -184,58 +188,32 @@ const defaults: Content = {
   },
 };
 
-/**
- * Read and parse a JSON file from the content directory
- * Returns the parsed content or default value on error
- */
-async function readContentFile<T>(filename: string, defaultValue: T): Promise<T> {
+export const CONTENT_DIR = fileURLToPath(new URL("../content/", import.meta.url));
+
+// A broken or missing file must fail the build, so Vercel keeps the last good deploy live.
+function readContentFile<T extends object>(dir: string, filename: string, defaultValue: T): T {
+  let parsed: unknown;
   try {
-    const path = `./content/${filename}`;
-    const text = await Deno.readTextFile(path);
-    return JSON.parse(text) as T;
+    parsed = JSON.parse(readFileSync(join(dir, filename), "utf8"));
   } catch (error) {
-    console.warn(`Failed to load content/${filename}:`, error);
-    return defaultValue;
+    throw new Error(`content/${filename}: ${(error as Error).message}`, { cause: error });
   }
+  if (parsed === null || typeof parsed !== "object" || Array.isArray(parsed)) {
+    throw new Error(`content/${filename}: expected a JSON object`);
+  }
+  // Fields Decap leaves out (optional ones) fall back; values in the file win.
+  return { ...defaultValue, ...(parsed as Partial<T>) };
 }
 
-/**
- * Load all CMS-managed content
- * Call this at request time in your route handler
- */
-export async function loadContent(): Promise<Content> {
-  // Load all content files in parallel
-  const [
-    site,
-    about,
-    skills,
-    experience,
-    projects,
-    certifications,
-    education,
-    contact,
-  ] = await Promise.all([
-    readContentFile<SiteContent>("site.json", defaults.site),
-    readContentFile<AboutContent>("about.json", defaults.about),
-    readContentFile<SkillsContent>("skills.json", defaults.skills),
-    readContentFile<ExperienceContent>("experience.json", defaults.experience),
-    readContentFile<ProjectsContent>("projects.json", defaults.projects),
-    readContentFile<CertificationsContent>("certifications.json", defaults.certifications),
-    readContentFile<EducationContent>("education.json", defaults.education),
-    readContentFile<ContactContent>("contact.json", defaults.contact),
-  ]);
-
+export function loadContent(dir: string = CONTENT_DIR): Content {
   return {
-    site,
-    about,
-    skills,
-    experience,
-    projects,
-    certifications,
-    education,
-    contact,
+    site: readContentFile(dir, "site.json", defaults.site),
+    about: readContentFile(dir, "about.json", defaults.about),
+    skills: readContentFile(dir, "skills.json", defaults.skills),
+    experience: readContentFile(dir, "experience.json", defaults.experience),
+    projects: readContentFile(dir, "projects.json", defaults.projects),
+    certifications: readContentFile(dir, "certifications.json", defaults.certifications),
+    education: readContentFile(dir, "education.json", defaults.education),
+    contact: readContentFile(dir, "contact.json", defaults.contact),
   };
 }
-
-// Type alias for full content export
-export type AllContent = Content;

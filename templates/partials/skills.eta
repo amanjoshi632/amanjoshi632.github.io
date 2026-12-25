@@ -1,0 +1,17 @@
+<section id="skills" class="section section-alt">
+  <div class="container">
+    <%~ include("section-header", { title: it.content.skills.sectionTitle, subtitle: it.content.skills.sectionSubtitle }) %>
+    <div class="grid grid-4 gap-6">
+      <% it.skillCategories.forEach((category) => { %>
+      <div class="skill-category">
+        <h3 class="skill-category-title"><%= category.title %></h3>
+        <ul class="skill-list">
+          <% category.items.forEach((skill) => { %>
+          <li><%= skill %></li>
+          <% }) %>
+        </ul>
+      </div>
+      <% }) %>
+    </div>
+  </div>
+</section>

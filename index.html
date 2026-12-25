@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%= it.page.title %></title>
+    <meta name="description" content="<%= it.page.description %>" />
+    <meta property="og:title" content="<%= it.page.title %>" />
+    <meta property="og:description" content="<%= it.page.description %>" />
+    <%~ include("partials/head", it) %>
+  </head>
+  <body>
+    <%~ include("partials/header", it) %>
+    <main>
+      <%~ include("partials/hero", it) %>
+      <%~ include("partials/about", it) %>
+      <%~ include("partials/skills", it) %>
+      <%~ include("partials/experience", it) %>
+      <%~ include("partials/projects", it) %>
+      <%~ include("partials/certifications", it) %>
+      <%~ include("partials/education", it) %>
+      <%~ include("partials/contact", it) %>
+    </main>
+    <%~ include("partials/footer", it) %>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

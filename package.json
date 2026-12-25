@@ -1,0 +1,25 @@
+{
+  "name": "amanjoshi-portfolio",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "node --test \"test/**/*.test.ts\"",
+    "typecheck": "tsc --noEmit",
+    "lint": "biome ci ."
+  },
+  "dependencies": {
+    "eta": "4.6.1"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.10",
+    "@types/node": "24.19.5",
+    "typescript": "7.1.2",
+    "vite": "8.4.2"
+  }
+}
