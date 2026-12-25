@@ -1,0 +1,66 @@
+name: Renovate
+
+on:
+  schedule:
+    - cron: "0 6 * * *" # 11:30 AM IST
+    - cron: "0 18 * * *" # 11:30 PM IST
+  workflow_dispatch:
+    inputs:
+      logLevel:
+        description: "Log level"
+        required: false
+        default: "info"
+        type: choice
+        options:
+          - info
+          - debug
+          - warn
+          - trace
+      dryRun:
+        description: "Dry run mode"
+        required: false
+        default: "null"
+        type: choice
+        options:
+          - "null"
+          - extract
+          - lookup
+          - full
+
+env:
+  RENOVATE_APP_CLIENT_ID: Iv23liO4Aby82O1Y1eMA
+
+concurrency:
+  group: renovate
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  renovate:
+    runs-on: ubuntu-latest
+    environment: renovate
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Generate GitHub App token
+        id: app-token
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ env.RENOVATE_APP_CLIENT_ID }}
+          private-key: ${{ secrets.RENOVATE_PRIVATE_KEY }}
+          owner: ${{ github.repository_owner }}
+          repositories: ${{ github.event.repository.name }}
+
+      - name: Run Renovate
+        uses: renovatebot/github-action@cd01a7e29b5091242878d716318b19d554f7ee30 # v48.0.3
+        with:
+          token: ${{ steps.app-token.outputs.token }}
+          renovate-version: "45.42.0"
+        env:
+          RENOVATE_AUTODISCOVER: "false"
+          RENOVATE_REPOSITORIES: ${{ github.repository }}
+          LOG_LEVEL: ${{ inputs.logLevel || 'info' }}
+          RENOVATE_DRY_RUN: ${{ inputs.dryRun || 'null' }}
+          GITHUB_COM_TOKEN: ${{ secrets.GITHUB_TOKEN }}

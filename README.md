@@ -160,11 +160,15 @@ Vercel Hobby project `amanjoshi632`. It builds on every push to `main` with `npm
 4. Keep `local_backend: true` in `public/admin/config.yml`; Decap only uses it on localhost.
 5. Set `base_url` in `public/admin/config.yml` to the production origin.
 
+## Dependency Updates
+
+Renovate runs from GitHub Actions twice a day (06:00 and 18:00 UTC) using a GitHub App token. It reads `.github/renovate.json`, holds new releases for 7 days, auto-merges minor and patch updates after CI, and leaves major updates as open PRs. It also tracks the Decap CMS unpkg pin in `public/admin/index.html` and the Renovate engine version in `.github/workflows/renovate.yml`.
+
 ## Manual Update Check
 
 - `npm outdated`
 - `npm view decap-cms version` and compare with the pin in `public/admin/index.html`
-- Bump the action SHAs in `.github/workflows/ci.yml`
+- Bump the action SHAs in `.github/workflows/ci.yml` and `.github/workflows/renovate.yml`
 
 ## Browser Support
 
