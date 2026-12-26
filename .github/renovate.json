@@ -4,7 +4,7 @@
   "baseBranchPatterns": ["main"],
   "timezone": "Asia/Kolkata",
   "labels": ["dependencies"],
-  "minimumReleaseAge": "7 days",
+  "minimumReleaseAge": "2 days",
   "prHourlyLimit": 0,
   "prConcurrentLimit": 0,
   "rebaseWhen": "conflicted",
